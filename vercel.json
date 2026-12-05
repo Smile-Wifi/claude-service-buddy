@@ -1,6 +1,4 @@
-cd I:\ALL-WORK-NOV2026\Sir-Atan\service-buddy\Apps-claude\test-03\Apps
-@'
-{
+﻿{
   "version": 2,
   "builds": [
     { "src": "api/*.py", "use": "@vercel/python" }
@@ -12,9 +10,3 @@ cd I:\ALL-WORK-NOV2026\Sir-Atan\service-buddy\Apps-claude\test-03\Apps
     "api/*.py": { "maxDuration": 60 }
   }
 }
-'@ | Set-Content -Path vercel.json -Encoding UTF8
-Get-Content vercel.json
-git add vercel.json
-git commit -m "fix: add vercel python builds for api/*.py"
-git push
-npx vercel --prod
