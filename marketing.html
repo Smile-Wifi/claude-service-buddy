@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Marketing · Service Buddy AI</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="data:application/javascript;base64,Ly8gUHVibGljIHZhbHVlcyBvbmx5LiBUaGUgYW5vbiBrZXkgaXMgc2FmZSBpbiB0aGUgYnJvd3NlciBiZWNhdXNlIFJvdyBMZXZlbCBTZWN1cml0eSBwcm90ZWN0cyB0aGUgZGF0YS4KLy8gVXNlIHRoZSBQVUJMSVNIQUJMRSBrZXkgZnJvbSBTdXBhYmFzZSA+IFByb2plY3QgU2V0dGluZ3MgPiBBUEkgS2V5cyAoc3RhcnRzIHdpdGggc2JfcHVibGlzaGFibGVfLi4uKQovLyBORVZFUiBwdXQgdGhlIFNlY3JldCBrZXkgKHNiX3NlY3JldF8uLi4pIGhlcmUuCndpbmRvdy5BUFBfQ09ORklHID0gewogIFNVUEFCQVNFX1VSTDogImh0dHBzOi8vZ2RycGJrYW1kaXZ2Y3plY3Bza3kuc3VwYWJhc2UuY28iLAogIFNVUEFCQVNFX0FOT05fS0VZOiAiUEFTVEVfWU9VUl9zYl9wdWJsaXNoYWJsZV9LRVlfSEVSRSIsCiAgQVBJX0JBU0U6ICIiICAgLy8gbGVhdmUgZW1wdHkgd2hlbiB0aGUgZnJvbnRlbmQgYW5kIC9hcGkgYXJlIG9uIHRoZSBzYW1lIFZlcmNlbCBwcm9qZWN0Cn07Cg=="></script>
+<style>
+*{box-sizing:border-box;margin:0}body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#070a33;color:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+input,select,textarea{font:inherit;color:inherit;width:100%;padding:12px;border:1px solid #2a328a;border-radius:12px;background:#0a0f3d;margin-bottom:10px}
+.hero{background:radial-gradient(600px 300px at 90% 0%,#ff6b35 0%,transparent 55%),radial-gradient(500px 260px at 0% 100%,#ff9a4d 0%,transparent 50%),linear-gradient(180deg,#0a0f3d,#1b2086 60%,#2a1a6b);padding:18px 16px 26px;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:flex-start}.logo{display:flex;gap:10px;align-items:center}.logo .ic{font-size:34px}
+.logo b{font-size:19px;line-height:1.1}.logo small{color:#a9b0ff;font-weight:500}.menu{width:48px;height:48px;border-radius:14px;background:#ffc107;color:#111;font-size:26px;font-weight:800}
+.hero h1{font-size:38px;line-height:.95;margin:22px 0 6px;font-weight:900;letter-spacing:-.5px}.hero h1 span{color:#ffb703;background:linear-gradient(180deg,#ffd166,#ff8c00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font-size:22px}.hero h2 i{font-style:normal;color:#7dd3fc}.hero p{color:#e6e6ff;margin-top:10px;max-width:260px}
+.robot{position:absolute;right:8px;top:96px;width:170px;text-align:center;font-size:92px;filter:drop-shadow(0 10px 20px #0008)}
+.robot .poster{position:absolute;right:6px;top:78px;width:96px;height:118px;background:linear-gradient(180deg,#ff6bff,#7b2ff7);border:4px solid #fff;border-radius:10px;transform:rotate(6deg);display:grid;place-items:center;font-size:14px;font-weight:900;text-align:center;line-height:1}
+.card{background:#161c5a;border:1px solid #2a328a;border-radius:22px;padding:16px;margin:14px 14px 0;box-shadow:0 10px 30px #0004}
+.num{width:34px;height:34px;border-radius:50%;background:#ffc107;color:#111;display:grid;place-items:center;font-weight:900;flex:none;font-size:18px}
+.flex{display:flex;gap:12px}.flex>div{flex:1}.mut{color:#a9b0ff;font-size:13px;margin:4px 0 10px}
+.btn{width:100%;border-radius:14px;padding:13px;font-weight:800}.btn-y{background:#ffc107;color:#111}.btn-g{background:#2a328a;color:#c9ccff}.btn-o{background:#f26d1d;color:#fff}
+.row{display:flex;gap:8px}.row>*{flex:1}.row .btn{padding:11px}
+.promptbox{background:#fff;color:#111;border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center}
+.promptbox textarea{background:none;border:0;padding:0;margin:0;resize:none;min-height:44px;color:#111}
+.mini{font-size:12px;color:#a9b0ff}.thumb{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#0a0f3d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}.sec{display:flex;justify-content:space-between;align-items:center;padding:18px 16px 10px}.sec a{color:#38bdf8;font-size:13px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:99px;z-index:50;display:none;max-width:92%;text-align:center}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0a0f3d;border-top:1px solid #2a328a;display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:40}
+nav a{flex:1;text-align:center;font-size:11px;color:#a9b0ff}nav a.on{color:#ffc107;font-weight:800}nav a span{display:block;font-size:22px}
+#login{padding:20px 14px}.cardw{background:#fff;color:#111;border-radius:20px;padding:18px}.cardw input{background:#fff;color:#111;border-color:#ddd}
+</style></head>
+<body>
+<div class="hero">
+<div class="top"><div class="logo"><span class="ic">✨</span><div><b>Service Buddy AI</b><br><small>Philippines</small></div></div><button class="menu" onclick="location.href='index.html#merchant'">≡</button></div>
+<h1>Create and Text<br><span>to Poster</span></h1>
+<h2>with <i>AI API, Meta API</i></h2>
+<p>Turn ideas into stunning posters using AI.</p>
+<div class="robot">🤖<div class="poster">DREAM<br>BIGGER</div></div>
+</div>
+
+<div id="app"><p style="padding:20px;text-align:center;color:#a9b0ff">Loading…</p></div>
+<div class="toast" id="toast"></div>
+<nav><a href="index.html">🏠<br>Home</a><a href="index.html#merchant">📅<br>Bookings</a><a href="index.html#merchant">🔧<br>Services</a><a href="index.html#merchant">💬<br>Inbox</a><a href="index.html#merchant">👤<br>Profile</a></nav>
+<script>
+const CFG=window.APP_CONFIG||{};
+const sb=(CFG.SUPABASE_URL&&!CFG.SUPABASE_URL.includes("YOURPROJECT")&&CFG.SUPABASE_ANON_KEY&&!CFG.SUPABASE_ANON_KEY.includes("PASTE_YOUR"))?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=n=>"₱"+Number(n).toLocaleString();
+let S={user:null,mer:null,services:[],creations:[]},M={sel:0,style:"Friendly and warm",out:"",img:"",vid:""};
+function toast(m){const e=$("#toast");e.textContent=m;e.style.display="block";clearTimeout(toast.i);toast.i=setTimeout(()=>e.style.display="none",3200)}
+async function boot(){
+ if(!sb)return $("#app").innerHTML=`<div style="padding:20px"><div class="card">Supabase not connected.<br>Paste your publishable key in config.js, then refresh.</div></div>`;
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){$("#app").innerHTML=`<div id="login"><div class="cardw"><h2>Log in to use AI Marketing</h2><p class="mut" style="color:#666">Use one account to track all your bookings.</p><input id="e" type="email" placeholder="Email"><input id="p" type="password" placeholder="Password"><button class="btn btn-o" id="go">Log in</button><p class="mini" style="color:#666;margin-top:8px">No account? Sign up in the main app first.</p></div></div>`;
+  $("#go").onclick=async()=>{const r=await sb.auth.signInWithPassword({email:$("#e").value.trim(),password:$("#p").value});r.error?toast(r.error.message):boot()};return}
+ S.user=session.user;
+ const me=await sb.from("merchants").select("*").eq("user_id",S.user.id).maybeSingle();
+ if(!me.data){$("#app").innerHTML=`<div style="padding:20px"><div class="card"><b>Join as a merchant first</b><p class="mut">AI Marketing needs a merchant profile + a service.</p><button class="btn btn-y" onclick="location.href='index.html#merchant'">Go to Merchant App →</button></div></div>`;return}
+ S.mer=me.data;
+ const sv=await sb.from("services").select("*").eq("merchant_id",S.mer.id).order("created_at",{ascending:false});
+ S.services=sv.data||[];
+ const cr=await sb.from("ad_assets").select("*").eq("user_id",S.user.id).order("created_at",{ascending:false}).limit(20);
+ if(cr.data) S.creations=cr.data.map(x=>({type:x.kind||(x.file_url&&x.file_url.endsWith(".mp4")?"video":"poster"),url:x.file_url||x.public_url||""})).filter(x=>x.url);
+ render();
+}
+function render(){
+ const ms=S.services;
+ $("#app").innerHTML=`
+ ${!ms.length?`<div class="card"><b>Add a service first</b><p class="mut">AI Marketing needs a service to advertise.</p><button class="btn btn-y" onclick="location.href='index.html#merchant'">Add Service →</button></div>`:`
+ <div class="card"><div class="flex"><span class="num">1</span><div><b style="font-size:20px">Text-to-Poster</b><p class="mut">Enter your idea or prompt and generate a professional poster using Meta AI API.</p></div></div>
+ <label class="mini">Service</label><select id="mk1">${ms.map(x=>`<option value="${x.id}" ${x.id==M.sel?"selected":""}>${esc(x.name)} · ${money(x.rate)}/hr</option>`).join("")}</select>
+ <label class="mini">Mood</label><select id="mk3">${["Friendly and warm","Bold and energetic","Clean and premium"].map(x=>`<option ${x===M.style?"selected":""}>${x}</option>`).join("")}</select>
+ <button class="btn btn-g" id="genBtn">✨ Create prompt</button>
+ <div style="height:10px"></div>
+ <div class="promptbox">✏️<textarea id="mk2" rows="2" placeholder="Create a promo poster...">${esc(M.out)}</textarea></div>
+ <div class="row"><button class="btn btn-g" id="copyBtn">Copy prompt</button><button class="btn btn-g" id="localBtn">Quick preview (no API)</button></div>
+ <button class="btn btn-y" id="posterBtn" style="margin-top:10px">✨ Generate</button>
+ ${M.img?`<img src="${M.img}" class="thumb" style="margin-top:12px;aspect-ratio:auto"><p class="mini">Press and hold the poster to save it.</p>`:""}
+ </div>
+ <div class="card"><div class="flex"><span class="num">2</span><div><b style="font-size:20px">Poster-to-Video</b><p class="mut">Convert your poster into an animated video using Hugging Face API.</p></div></div>
+ ${M.img?`<div style="position:relative"><img src="${M.img}" class="thumb"><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:44px">▶️</span></div>`:`<div style="background:#0a0f3d;border:1px dashed #2a328a;border-radius:14px;padding:22px;text-align:center;color:#a9b0ff">Generate a poster first, then convert it here.</div>`}
+ <button class="btn btn-y" id="videoBtn" style="margin-top:12px">▶ Create Video</button>
+ ${M.vid?`<video src="${M.vid}" controls playsinline style="width:100%;border-radius:16px;margin-top:12px"></video>`:""}
+ </div>`}
+ <div class="sec"><b style="font-size:20px">Your Creations</b><a href="#" id="viewAll">View All →</a></div>
+ <div class="grid">${S.creations.length?S.creations.map(c=>c.type==="video"?`<div style="position:relative"><video src="${c.url}" class="thumb" muted playsinline></video><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:32px">▶️</span><span style="position:absolute;bottom:8px;right:8px;background:#0008;font-size:11px;padding:2px 8px;border-radius:99px">0:15</span></div>`:`<img src="${c.url}" class="thumb">`).join(""):`<div style="grid-column:1/-1;text-align:center;color:#a9b0ff;padding:18px;border:1px dashed #2a328a;border-radius:16px">No creations yet.<br>Generate your first poster above.</div>`}</div>`;
+ // wire
+ const g=$("#genBtn"); if(g) g.onclick=genPrompt;
+ const c=$("#copyBtn"); if(c) c.onclick=()=>{navigator.clipboard.writeText($("#mk2").value).then(()=>toast("Prompt copied")).catch(()=>toast("Select the text and copy it"))};
+ const l=$("#localBtn"); if(l) l.onclick=localPreview;
+ const p=$("#posterBtn"); if(p) p.onclick=makePoster;
+ const v=$("#videoBtn"); if(v) v.onclick=makeVideo;
+ const s1=$("#mk1"); if(s1) s1.onchange=()=>{M.sel=+s1.value};
+ const s3=$("#mk3"); if(s3) s3.onchange=()=>{M.style=s3.value};
+ const va=$("#viewAll"); if(va) va.onclick=e=>{e.preventDefault();toast(S.creations.length?S.creations.length+" creations saved":"No creations yet")};
+}
+function genPrompt(){
+ const x=S.services.find(x=>x.id==+$("#mk1").value)||S.services[0]; if(!x) return toast("Add a service first");
+ M.sel=x.id; M.style=$("#mk3").value; const c=x.category.toLowerCase();
+ M.out=`Create a vertical social media ad poster for "${S.mer.biz}", a ${c} business in the Philippines. Featured service: ${x.name} at ${money(x.rate)} per hour. Show a friendly Filipino ${c} professional at work in a real home. Use a warm orange and deep navy colour palette with a ${M.style.toLowerCase()} mood. Big bold headline: "${S.mer.biz}". Subheadline: "${x.name} · ${money(x.rate)}/hr". Call-to-action button: "Book on Service Buddy AI". Clean layout, high contrast, text spelled exactly as written.`;
+ $("#mk2").value=M.out; toast("Prompt created");
+}
+async function apiCall(path,body,msg){
+ toast(msg);
+ try{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session) throw new Error("Log in first");
+  const r=await fetch((CFG.API_BASE||"")+path,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error||("HTTP "+r.status));
+  return j;
+ }catch(e){toast("Request failed: "+e.message);return null}
+}
+async function makePoster(){
+ M.out=$("#mk2").value.trim(); if(!M.out) return toast("Create a prompt first");
+ const j=await apiCall("/api/poster",{prompt:M.out,service_id:M.sel},"Rendering poster…");
+ if(j&&j.image){M.img=j.image;M.vid="";S.creations.unshift({type:"poster",url:j.image});render();toast("Poster created")}
+}
+async function makeVideo(){
+ if(!M.img) return toast("Generate a poster first");
+ const j=await apiCall("/api/video",{image:M.img,service_id:M.sel,prompt:"Slow cinematic zoom in with subtle motion. Keep all text sharp and unchanged."},"Making video, this can take a minute…");
+ if(j&&j.video){M.vid=j.video;S.creations.unshift({type:"video",url:j.video});render();toast("Video created")}
+}
+function localPreview(){
+ const x=S.services.find(x=>x.id==+$("#mk1").value)||S.services[0]; if(!x) return;
+ const c=document.createElement("canvas");c.width=800;c.height=1000;const g=c.getContext("2d"),gr=g.createLinearGradient(0,0,800,1000);gr.addColorStop(0,"#f26d1d");gr.addColorStop(.55,"#1b2086");gr.addColorStop(1,"#0a0f3d");g.fillStyle=gr;g.fillRect(0,0,800,1000);g.textAlign="center";g.fillStyle="#fff";g.font="200px sans-serif";g.fillText("🏠",400,360);
+ g.font="800 72px sans-serif";g.fillText(S.mer.biz,400,540);g.font="600 38px sans-serif";g.fillText(x.name,400,620);g.fillStyle="#ffc107";g.font="800 60px sans-serif";g.fillText(money(x.rate)+"/hr",400,720);
+ g.fillStyle="#f26d1d";g.beginPath();g.roundRect(150,800,500,92,46);g.fill();g.fillStyle="#fff";g.font="700 32px sans-serif";g.fillText("Book on Service Buddy AI",400,860);
+ M.img=c.toDataURL("image/png");S.creations.unshift({type:"poster",url:M.img});render();toast("Quick preview created (no API)");
+}
+boot();
+</script></body></html>
