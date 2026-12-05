@@ -223,6 +223,7 @@ $("#bsend").onclick=async()=>{
   closeAll();["bp","bd","ba","bo"].forEach(i=>$("#"+i).value="");await loadAll();toast("Booking request sent");go("bookings");
 };
 async function auth(up){
+  if(!sb||!sb.auth){toast("Supabase not connected - paste your publishable key in config.js, then refresh");return}
   const n=$("#an").value.trim(),e=$("#ae").value.trim(),p=$("#ap").value;
   if(!/^\S+@\S+\.\S+$/.test(e)||p.length<6){toast("Enter a valid email and a 6+ character password");return}
   if(up&&!n){toast("Enter your name to sign up");return}
@@ -233,7 +234,7 @@ async function auth(up){
   if(S.pending!=null){const i=S.pending;S.pending=null;startBook(i)}
 }
 $("#aUp").onclick=()=>auth(true);$("#aIn").onclick=()=>auth(false);
-async function authToggle(){if(S.user){await sb.auth.signOut();await loadAll();closeAll();toast("Logged out")}else open($("#am"))}
+async function authToggle(){if(!sb||!sb.auth){toast("Supabase not connected - check config.js");return}if(S.user){await sb.auth.signOut();await loadAll();closeAll();toast("Logged out")}else open($("#am"))}
 $("#authBtn").onclick=$("#dAuth").onclick=authToggle;
 $("#mOpen").onclick=()=>open($("#drawer"));
 $("#sf").onsubmit=e=>{e.preventDefault();renderHome()};
@@ -326,10 +327,11 @@ $("#mer").addEventListener("click",async e=>{
 function route(){const on=location.hash==="#merchant";$("#mer").style.display=on?"block":"none";document.body.style.overflow=on?"hidden":"";if(on){closeAll();mMenu(false);mRender()}}
 addEventListener("hashchange",route);
 const CFG=window.APP_CONFIG||{};
-const sb=CFG.SUPABASE_URL&&!CFG.SUPABASE_URL.includes("YOURPROJECT")?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+const sb=CFG.SUPABASE_URL&&!CFG.SUPABASE_URL.includes("YOURPROJECT")&&CFG.SUPABASE_ANON_KEY&&!CFG.SUPABASE_ANON_KEY.includes("PASTE_YOUR")&&!CFG.SUPABASE_ANON_KEY.includes("YOUR_ANON")?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
 const myBk=()=>S.user?S.bk.filter(b=>b.cid===S.user.id):[];
 const mapBk=r=>({id:r.id,svc:r.service_name,cat:r.category,when:r.scheduled_at?new Date(r.scheduled_at).toLocaleString([],{dateStyle:"medium",timeStyle:"short"}):"",status:r.status,mid:r.service_id,mer:r.merchant_id,cid:r.customer_id,rate:r.rate,n:r.customer_name,p:r.phone,a:r.address,o:r.notes});
 async function loadAll(){
+  if(!sb||!sb.auth){S.rows=[];return}
   const {data:{session}}=await sb.auth.getSession(),u=session&&session.user;
   S.user=u?{id:u.id,email:u.email,name:(u.user_metadata&&u.user_metadata.name)||u.email.split("@")[0]}:null;
   const sv=await sb.from("services").select("*,merchants(biz)").order("created_at",{ascending:false});
@@ -345,7 +347,7 @@ async function loadAll(){
   renderAllViews();if($("#mer").style.display==="block")mRender();
 }
 if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")loadAll()});loadAll()}
-else{S.rows=[];setTimeout(()=>toast("Add your Supabase URL and anon key in config.js"),300)}
+else{S.rows=[];setTimeout(()=>toast("Paste your Supabase publishable key in config.js, then refresh"),300)}
 renderAllViews();route();
 </script>
 </body>
