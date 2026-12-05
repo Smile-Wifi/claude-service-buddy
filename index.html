@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f26d1d">
+<title>Service Buddy AI – Find. Book. Grow.</title>
+<style>
+:root{--bg:#fff7f1;--card:#fff;--ink:#241a14;--mute:#7d6a5e;--brand:#f26d1d;--brand2:#ff9a4d;--line:#f1e1d4;--chip:#ffeadb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110d;--card:#241b15;--ink:#f6ece4;--mute:#b3a093;--line:#3a2c22;--chip:#3a271a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17110d;--card:#241b15;--ink:#f6ece4;--mute:#b3a093;--line:#3a2c22;--chip:#3a271a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:76px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+input,textarea,select{font:inherit;color:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--brand);color:#fff}
+.av{width:34px;height:34px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-weight:700}
+.logo{font-weight:800;font-size:17px;flex:1;letter-spacing:-.2px}
+.logo i{font-style:normal;background:#fff;color:var(--brand);border-radius:6px;padding:0 5px;margin-right:6px}
+.menu{font-size:22px;color:#fff}
+section.tab{display:none;padding:14px}section.tab.on{display:block}
+.ad{border-radius:16px;padding:18px;color:#fff;background:linear-gradient(120deg,#f26d1d,#ff9a4d 60%,#ffc27a);position:relative;overflow:hidden;min-height:110px}
+.ad b{font-size:20px;display:block;max-width:70%}.ad small{display:block;margin-top:6px;opacity:.9;max-width:70%}
+.ad em{position:absolute;right:12px;top:10px;font-size:10px;background:#0004;padding:2px 7px;border-radius:99px;font-style:normal}
+.ad .big{position:absolute;right:14px;bottom:4px;font-size:62px}
+.search{display:flex;gap:8px;margin:14px 0 6px}.search input{margin:0}
+.btn{background:var(--brand);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600}
+.btn.ghost{background:var(--chip);color:var(--brand)}
+h3{font-size:16px;margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center}
+h3 a{font-size:13px;color:var(--brand);font-weight:500;text-decoration:none}
+.cats{position:relative;display:flex;align-items:center;gap:6px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;padding:2px}
+.strip::-webkit-scrollbar{display:none}
+.cat{flex:0 0 76px;scroll-snap-align:start;text-align:center;font-size:12px}
+.cat span{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 4px;border-radius:18px;background:var(--chip);font-size:28px;border:2px solid transparent}
+.cat.on span{border-color:var(--brand)}
+.arr{width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--brand);font-size:18px;line-height:1}
+.list{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center}
+.card .ic{width:50px;height:50px;border-radius:14px;background:var(--chip);display:grid;place-items:center;font-size:26px;flex:none}
+.card .t{flex:1;min-width:0}.card b{display:block}.card small{color:var(--mute)}
+.rate{color:var(--brand);font-weight:700;font-size:13px}
+.pill{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--chip);color:var(--brand);font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:34px 10px}
+.prof{text-align:center;padding:20px 0}.prof .av{width:72px;height:72px;font-size:30px;margin:0 auto 8px;background:var(--brand);color:#fff}
+.promo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.promo p{color:var(--mute);margin:6px 0 12px}
+nav.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
+nav.bar button{flex:1;display:grid;justify-items:center;font-size:11px;color:var(--mute);gap:1px}
+nav.bar button span{font-size:20px}nav.bar button.on{color:var(--brand);font-weight:700}
+.scrim{position:fixed;inset:0;background:#0007;z-index:9;display:none}.scrim.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:78%;max-width:320px;background:var(--card);z-index:10;transform:translateX(-102%);transition:transform .22s;padding:18px;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.drawer.on{transform:none}
+.drawer .who{display:flex;gap:10px;align-items:center;margin-bottom:14px}.drawer .who .av{background:var(--brand);color:#fff}
+.drawer a,.drawer button.lnk{display:block;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.modal{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--card);z-index:11;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .22s;max-height:90vh;overflow:auto}
+.modal.on{transform:none}.modal h4{font-size:18px;margin-bottom:4px}.modal p.s{color:var(--mute);margin-bottom:12px}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;z-index:40;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+#mer{display:none;position:fixed;inset:0;z-index:30;overflow:auto;max-width:480px;margin:0 auto;padding:0 0 92px;font-family:Poppins,system-ui,sans-serif;--bg:#0a0f3d;--card:#161c5a;--ink:#fff;--mute:#a9b0ff;--line:#2a328a;--chip:#232a7a;background:var(--bg);color:var(--ink);color-scheme:dark}
+#mHead{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 22px) 14px 36px;background:linear-gradient(112deg,#f26d1d 28%,#1b2086 28.3%);min-height:140px}
+#mHead .mt{flex:1}#mHead b{font-size:25px;line-height:1.05;display:block;font-weight:800}#mHead span{color:#9a95ff;font-size:15px;font-weight:500}
+.mb{font-size:26px;color:#fff;width:40px}
+#mFab{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(12px,calc(50% - 228px));z-index:7;width:54px;height:54px;border-radius:16px;background:#ffc107;color:#111;font-size:26px;box-shadow:0 4px 14px #0006}
+#mBody{padding:0 14px}
+.wc{margin-top:-22px;border-radius:30px;padding:22px;background:linear-gradient(135deg,#1c2285,#12175f 60%,#0f1450);box-shadow:0 10px 30px #0006}
+.wc .r{display:flex;align-items:center;gap:16px}
+.wav{width:76px;height:76px;flex:none;border-radius:50%;background:#f26d1d;border:4px solid #fff;display:grid;place-items:center;font-size:28px;font-weight:800;position:relative}
+.wav small{position:absolute;right:-8px;bottom:-4px;width:28px;height:28px;border-radius:50%;background:#12175f;display:grid;place-items:center;font-size:13px;border:2px solid #fff}
+.wc em{display:block;color:#8f8bff;font-style:normal;font-size:15px}.wc b{font-size:23px;line-height:1.2}
+.mid{display:inline-block;margin-top:16px;background:#f26d1d;border:2px solid #ff9a4d;border-radius:14px;padding:10px 22px;font-style:italic;font-weight:700;font-size:19px;color:#fff}
+#mer h2{font-size:28px;margin:26px 2px 14px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{aspect-ratio:1/1.1;border-radius:18px;display:grid;place-items:center;align-content:center;font-weight:600;font-size:12.5px;color:#1b1550;text-align:center;padding:6px;line-height:1.15}.tile span{font-size:34px}
+.dots{display:flex;justify-content:center;align-items:center;gap:12px;margin:20px 0 4px}.dots i{width:14px;height:14px;border-radius:50%;background:#2a328a}.dots i.on{width:40px;border-radius:99px;background:#f26d1d}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{font-size:22px;color:#ff9a4d;display:block}.stat small{color:var(--mute)}
+#mer nav.bar{border:0;border-radius:26px 26px 0 0;background:#141a66;z-index:3}#mer nav.bar button{color:#a9b0ff}#mer nav.bar button.on{color:#f26d1d}
+#mscrim{display:none;position:fixed;inset:0;background:#0009;z-index:5}#mscrim.on{display:block}
+#mdrawer{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 240px));width:min(80%,330px);background:linear-gradient(180deg,#2a1fb5,#2420a6);z-index:6;transform:translateX(-105%);visibility:hidden;transition:transform .22s,visibility .22s;overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 24px}
+#mdrawer.on{transform:none;visibility:visible}
+#mdrawer .x{float:right;font-size:24px;color:#fff}
+.di{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px;border-radius:18px;font-size:18px;font-weight:600;color:#fff;margin-bottom:4px}.di.on{background:#7c5cf0;box-shadow:0 8px 20px #0004}
+.plan.cur{border-color:#f26d1d}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+  <button class="menu" id="mOpen" aria-label="Open menu">☰</button>
+  <div class="logo"><i>SB</i>Service Buddy AI</div>
+  <div class="av" id="hAv">G</div>
+</header>
+
+<section class="tab on" id="t-home">
+  <div class="ad"><em>Ad</em><b>Book trusted pros near you</b><small>Cleaning, aircon, plumbing and more, from ₱350/hr.</small><div class="big">🛠️</div></div>
+  <form class="search" id="sf"><input id="q" type="search" placeholder="Search services, e.g. aircon cleaning"><button class="btn">Search</button></form>
+  <h3>Categories</h3>
+  <div class="cats"><button class="arr" id="cl" aria-label="Previous">‹</button><div class="strip" id="cats"></div><button class="arr" id="cr" aria-label="Next">›</button></div>
+  <h3 id="rsH">Recommended</h3>
+  <div class="list" id="rs"></div>
+  <h3>Recent Bookings <a href="#" data-go="bookings">See all →</a></h3>
+  <div class="list" id="recent"></div>
+  <div class="promo"><b>Offer your services</b><p>Get booked by customers near you. Add your services, set your hourly rate and manage bookings from your phone.</p><a class="btn" style="display:inline-block;text-decoration:none" href="#merchant" data-merchant>Join as a merchant</a></div>
+</section>
+
+<section class="tab" id="t-bookings"><h3 style="margin-top:0">My bookings</h3><div class="list" id="bk"></div></section>
+<section class="tab" id="t-services"><h3 style="margin-top:0">All services</h3><div class="search" style="margin-top:0"><input id="q2" type="search" placeholder="Filter services"></div><div class="list" id="all"></div></section>
+<section class="tab" id="t-inbox"><h3 style="margin-top:0">Inbox</h3><div class="list" id="ib"></div></section>
+<section class="tab" id="t-profile">
+  <div class="prof"><div class="av" id="pAv">G</div><b id="pName" style="font-size:18px">Guest</b><div style="color:var(--mute)" id="pSub">Log in to manage your bookings</div></div>
+  <div class="row"><button class="btn" id="authBtn">Log in / Sign up</button><button class="btn ghost" id="install">Install app</button></div>
+  <div class="row" style="margin-top:8px"><button class="btn ghost" id="theme">Toggle dark mode</button></div>
+  <div class="promo"><b>Offer your services</b><p>Get booked by customers near you. Add your services, set your hourly rate and manage bookings from your phone.</p><a class="btn" style="display:inline-block;text-decoration:none" href="#merchant" data-merchant>Join as a merchant</a></div>
+</section>
+
+<nav class="bar" id="bar">
+  <button data-go="home" class="on"><span>🏠</span>Home</button>
+  <button data-go="bookings"><span>📅</span>Bookings</button>
+  <button data-go="services"><span>🧰</span>Services</button>
+  <button data-go="inbox"><span>💬</span>Inbox</button>
+  <button data-go="profile"><span>👤</span>Profile</button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="who"><div class="av" id="dAv">G</div><div><b id="dName">Guest</b><div style="color:var(--mute);font-size:13px">Welcome to Service Buddy AI</div></div></div>
+  <button class="lnk" data-go="home">Home</button><button class="lnk" data-go="bookings">My Bookings</button><button class="lnk" data-go="services">All Services</button><button class="lnk" data-go="inbox">Inbox</button><button class="lnk" data-go="profile">Profile</button>
+  <a href="#merchant" data-merchant>Become a Provider</a><a href="#merchant" data-merchant>Merchant App</a>
+  <button class="btn" style="margin-top:16px;width:100%" id="dAuth">Log in / Sign up</button>
+</aside>
+
+<div class="modal" id="bm">
+  <h4 id="bt">Book</h4><p class="s" id="bs"></p>
+  <input id="bn" placeholder="Your name"><input id="bp" type="tel" placeholder="Mobile number"><input id="bd" type="datetime-local"><input id="ba" placeholder="Address"><textarea id="bo" rows="2" placeholder="Notes (optional)"></textarea>
+  <div class="row"><button class="btn ghost" data-close>Close</button><button class="btn" id="bsend">Send booking request</button></div>
+</div>
+<div class="modal" id="am">
+  <h4>Log in to book</h4><p class="s">Use one account to track all your bookings.</p>
+  <input id="an" placeholder="Your name (sign up only)"><input id="ae" type="email" placeholder="Email"><input id="ap" type="password" placeholder="Password">
+  <div class="row"><button class="btn" id="aUp">Create account</button><button class="btn ghost" id="aIn">Log in</button></div>
+  <button class="btn ghost" style="width:100%;margin-top:8px" data-close>Close</button>
+</div>
+<div id="mer">
+  <div id="mHead"><button class="mb" data-m="menu" aria-label="Menu">☰</button><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M30 4l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/><path d="M12 14l1.6 3.4L17 19l-3.4 1.6L12 24l-1.6-3.4L7 19l3.4-1.6z" fill="#fff"/><circle cx="21" cy="30" r="2.4" fill="#fff"/><circle cx="33" cy="30" r="2.4" fill="#fff"/><path d="M13 36q14 14 28 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg><div class="mt"><b>Service Buddy AI</b><span>Philippines</span></div><button class="mb" data-m="search" aria-label="Search">🔍</button></div>
+  <button id="mFab" data-m="menu" aria-label="Open menu">☰</button>
+  <section id="mBody"></section>
+  <nav class="bar" id="mbar"></nav>
+  <div id="mscrim" data-m="menu-close"></div>
+  <aside id="mdrawer"></aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/*cats*/var MC=[["🪚","Carpenter","#f0a30a"],["🔧","Plumber","#0ea5e9"],["⚡","Electrician","#facc15"],["💈","Barber","#6366f1"],["💆","Massage Therapist","#ec4899"],["🧹","House Cleaning","#10b981"],["❄️","Aircon Technician","#06b6d4"],["🎨","Painter","#f97316"],["🚚","Mover","#8b5cf6"],["🔌","Appliance Repair","#ef4444"],["🌿","Gardener","#22c55e"],["📸","Photographer","#14b8a6"],["🍳","Caterer","#fb923c"],["🐶","Pet Groomer","#a855f7"],["📚","Tutor","#3b82f6"],["🚗","Mechanic","#94a3b8"]];
+const CATS=MC;
+
+const ic=c=>(CATS.concat(window.MC||[]).find(x=>x[1]===c)||["🛠️"])[0];
+const S={user:null,bk:[],msg:[],cat:null,sel:null};
+
+const save=()=>{};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
+function svc(i,s){return `<div class="card"><div class="ic">${ic(s[1])}</div><div class="t"><b>${esc(s[0])}</b><small>${esc(s[3])} · ${esc(s[1])}</small></div><div style="text-align:right"><div class="rate">₱${s[2]}/hr</div><button class="btn" style="padding:6px 12px;margin-top:4px;font-size:13px" data-book="${i}">Book</button></div></div>`}
+function renderSv(el,list){el.innerHTML=list.length?list.map(([i,s])=>svc(i,s)).join(""):'<div class="empty">No services found.</div>'}
+const pairs=()=>allSv().map((s,i)=>[i,s]);
+function allSv(){return (S.rows||[]).filter(x=>x.active).map(x=>[x.name,x.category,x.rate,(x.merchants&&x.merchants.biz)||"",x.id])}
+function renderHome(){
+  $("#cats").innerHTML=CATS.map(c=>`<button class="cat ${S.cat===c[1]?"on":""}" data-cat="${c[1]}"><span>${c[0]}</span>${c[1]}</button>`).join("");
+  const q=$("#q").value.trim().toLowerCase();
+  let l=pairs().filter(([i,s])=>(!S.cat||s[1]===S.cat)&&(!q||(s[0]+s[1]+s[3]).toLowerCase().includes(q)));
+  $("#rsH").textContent=S.cat||q?"Results":"Recommended";
+  renderSv($("#rs"),S.cat||q?l:l.slice(0,4));
+  renderBk($("#recent"),myBk().slice(0,3));
+}
+function renderBk(el,l){el.innerHTML=l.length?l.map(b=>`<div class="card"><div class="ic">${ic(b.cat)}</div><div class="t"><b>${esc(b.svc)}</b><small>${esc(b.when||"Date to be confirmed")}</small></div><span class="pill">${b.status}</span></div>`).join(""):'<div class="empty">No bookings yet.<br>Pick a service to get started.</div>'}
+function renderAll(){
+  const q=$("#q2").value.trim().toLowerCase();
+  renderSv($("#all"),pairs().filter(([i,s])=>!q||(s[0]+s[1]+s[3]).toLowerCase().includes(q)));
+  renderBk($("#bk"),myBk());
+  $("#ib").innerHTML=S.msg.length?S.msg.map(m=>`<div class="card"><div class="ic">💬</div><div class="t"><b>${esc(m.from)}</b><small>${esc(m.text)}</small></div></div>`).join(""):'<div class="empty">No messages yet.<br>Messages from providers will show up here.</div>';
+  const n=S.user?S.user.name:"Guest",l=n[0].toUpperCase();
+  ["#hAv","#pAv","#dAv"].forEach(s=>$(s).textContent=l);
+  $("#pName").textContent=n;$("#dName").textContent=n;
+  $("#pSub").textContent=S.user?S.user.email:"Log in to manage your bookings";
+  $("#authBtn").textContent=$("#dAuth").textContent=S.user?"Log out":"Log in / Sign up";
+}
+function renderAllViews(){renderHome();renderAll()}
+function go(t){
+  $$("section.tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+t));
+  $$("#bar button").forEach(b=>b.classList.toggle("on",b.dataset.go===t));
+  closeAll();scrollTo(0,0);
+}
+function closeAll(){$$(".modal,.drawer").forEach(e=>e.classList.remove("on"));$("#scrim").classList.remove("on")}
+function open(el){closeAll();el.classList.add("on");$("#scrim").classList.add("on")}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go);return}
+  const c=e.target.closest("[data-cat]");if(c){S.cat=S.cat===c.dataset.cat?null:c.dataset.cat;renderHome();return}
+  const b=e.target.closest("[data-book]");if(b){
+    if(!S.user){open($("#am"));toast("Log in to book");S.pending=+b.dataset.book;return}
+    startBook(+b.dataset.book);return}
+  if(e.target.closest("[data-close]")||e.target===$("#scrim")){closeAll();return}
+  if(e.target.closest("[data-merchant]")){e.preventDefault();closeAll();location.hash="merchant";route();}
+});
+function startBook(i){
+  S.sel=i;const s=allSv()[i];$("#bt").textContent="Book "+s[0];$("#bs").textContent=s[3]+" · ₱"+s[2]+"/hr";
+  $("#bn").value=S.user.name;open($("#bm"));
+}
+$("#bsend").onclick=async()=>{
+  const n=$("#bn").value.trim(),p=$("#bp").value.trim(),d=$("#bd").value,a=$("#ba").value.trim();
+  if(!n||!p||!d||!a){toast("Fill in name, mobile, date and address");return}
+  const x=allSv()[S.sel];
+  const r=await sb.from("bookings").insert({service_id:x[4],customer_id:S.user.id,customer_name:n,phone:p,address:a,notes:$("#bo").value.trim()||null,scheduled_at:new Date(d).toISOString()});
+  if(r.error){toast(r.error.message);return}
+  closeAll();["bp","bd","ba","bo"].forEach(i=>$("#"+i).value="");await loadAll();toast("Booking request sent");go("bookings");
+};
+async function auth(up){
+  const n=$("#an").value.trim(),e=$("#ae").value.trim(),p=$("#ap").value;
+  if(!/^\S+@\S+\.\S+$/.test(e)||p.length<6){toast("Enter a valid email and a 6+ character password");return}
+  if(up&&!n){toast("Enter your name to sign up");return}
+  const r=up?await sb.auth.signUp({email:e,password:p,options:{data:{name:n}}}):await sb.auth.signInWithPassword({email:e,password:p});
+  if(r.error){toast(r.error.message);return}
+  if(!r.data.session){closeAll();toast("Check your email to confirm your account, then log in");return}
+  await loadAll();closeAll();toast("Welcome, "+S.user.name);
+  if(S.pending!=null){const i=S.pending;S.pending=null;startBook(i)}
+}
+$("#aUp").onclick=()=>auth(true);$("#aIn").onclick=()=>auth(false);
+async function authToggle(){if(S.user){await sb.auth.signOut();await loadAll();closeAll();toast("Logged out")}else open($("#am"))}
+$("#authBtn").onclick=$("#dAuth").onclick=authToggle;
+$("#mOpen").onclick=()=>open($("#drawer"));
+$("#sf").onsubmit=e=>{e.preventDefault();renderHome()};
+$("#q").oninput=renderHome;$("#q2").oninput=renderAll;
+$("#cl").onclick=()=>$("#cats").scrollBy({left:-200,behavior:"smooth"});
+$("#cr").onclick=()=>$("#cats").scrollBy({left:200,behavior:"smooth"});
+$("#install").onclick=()=>toast("Use your browser menu → Add to Home screen");
+$("#theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"};
+const M={tab:"home",pick:"",out:"",sel:0},money=n=>"₱"+Number(n).toLocaleString();
+const NAV=[["home","🏠","Home"],["bk","📅","Bookings"],["svc","🔧","Services"],["inbox","💬","Inbox"],["prof","👤","Profile"]];
+const DR=[["home","🏠","Home"],["bk","📅","Bookings"],["svc","🛠️","Services"],["inbox","💬","Inbox"],["prof","👤","Profile"],["mkt","✨","AI Marketing"],["rev","⭐","Reviews"],["sub","💎","Subscription"],["set","⚙️","Settings"],["adm","📩","Contact Admin"]];
+const PL=[["Free",0,"Up to 3 services"],["Pro",299,"Unlimited services and AI marketing"],["Premium",599,"Priority listing and analytics"]];
+const HOUSE='<svg width="64" height="64" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26L28 6l22 20v22H6z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M19 31l8 7 12-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const mine=()=>S.mer?S.bk.filter(b=>b.mer===S.mer.id):[];
+const bst='style="padding:6px;font-size:13px"';
+const bkList=l=>l.length?l.map(b=>`<div class="card" style="align-items:flex-start"><div class="ic">${ic(b.cat)}</div><div class="t"><b>${esc(b.svc)}</b><small>${esc(b.n||"Customer")} · ${esc(b.p||"")}<br>${esc(b.when||"")}<br>${esc(b.a||"")}${b.o?"<br>“"+esc(b.o)+"”":""}</small><div class="row" style="margin-top:8px">${b.status==="Pending"?`<button class="btn" ${bst} data-m="st" data-id="${b.id}" data-s="Confirmed">Accept</button><button class="btn ghost" ${bst} data-m="st" data-id="${b.id}" data-s="Declined">Decline</button>`:b.status==="Confirmed"?`<button class="btn" ${bst} data-m="st" data-id="${b.id}" data-s="Completed">Mark done</button>`:""}</div></div><span class="pill">${b.status}</span></div>`).join(""):'<div class="empty">No booking requests yet.<br>Requests for your services will show up here.</div>';
+const svOpts=()=>(S.ms||[]).map(x=>`<option value="${x.id}" ${x.id==M.sel?"selected":""}>${esc(x.name)}</option>`).join("");
+function mRender(){
+  const el=$("#mBody"),on=!!S.mer,t=on?M.tab:"home";
+  $("#mbar").style.display=on?"flex":"none";
+  $("#mbar").innerHTML=NAV.map(n=>`<button data-mt="${n[0]}" class="${n[0]===t?"on":""}"><span>${n[1]}</span>${n[2]}</button>`).join("");
+  $("#mdrawer").innerHTML=`<button class="x" data-m="menu-close" aria-label="Close menu">✕</button><div style="text-align:center;margin:8px 0 22px">${HOUSE}<div style="font-size:30px;font-weight:800;line-height:1.1;margin-top:14px">Service<br>Buddy AI</div><div style="opacity:.85;margin-top:8px">Find. Book. Grow.</div></div>${DR.map(d=>`<button class="di ${d[0]===t&&on?"on":""}" data-mt="${d[0]}"><span>${d[1]}</span>${d[2]}</button>`).join("")}<button class="di" data-m="back"><span>📱</span>Customer app</button>`;
+  if(!on){el.innerHTML='<div class="wc" style="margin-top:14px"><b>Join as a merchant</b><p style="color:#a9b0ff;margin:6px 0 14px">Get booked by customers near you. Add your services, set your hourly rate and manage bookings from your phone.</p><input id="mb1" placeholder="Business name"><input id="mb2" type="tel" placeholder="Mobile number"><button class="btn" style="width:100%" data-m="join">Create merchant profile</button></div>';return}
+  const m=S.mer,ms=S.ms||[],bs=mine(),id=m.id||1007,ini=m.biz.split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+  const done=bs.filter(b=>b.status==="Completed");let h="";
+  if(t==="home"){
+    const pg=[0,1].map(p=>`<div class="pg">${MC.slice(p*8,p*8+8).map(c=>`<button class="tile" style="background:${c[2]}" data-m="pick" data-c="${esc(c[1])}"><span>${c[0]}</span>${c[1]}</button>`).join("")}</div>`).join("");
+    const st=[["Pending",bs.filter(b=>b.status==="Pending").length],["Confirmed",bs.filter(b=>b.status==="Confirmed").length],["Earned",money(done.reduce((a,b)=>a+(b.rate||0),0))],["Active services",ms.filter(x=>x.on).length]];
+    h=`<div class="wc"><div class="r"><div class="wav">${esc(ini)}<small>📷</small></div><div><em>Welcome back,</em><b>${esc(m.biz)}!</b></div></div><div class="mid">Merchant id : ${id}</div></div><h2>Categories</h2><div class="car" id="mCar">${pg}</div><div class="dots" id="mDots"><i class="on"></i><i></i></div><h3>Overview</h3><div class="stats">${st.map(x=>`<div class="stat"><b>${x[1]}</b><small>${x[0]}</small></div>`).join("")}</div><h3>Latest requests</h3><div class="list">${bkList(bs.slice(0,3))}</div>`;
+  }else if(t==="svc"){
+    h=`<h3>Add a service</h3><input id="ms1" placeholder="Service name"><select id="ms2">${MC.map(c=>`<option ${c[1]===M.pick?"selected":""}>${c[1]}</option>`).join("")}</select><input id="ms3" type="number" min="1" placeholder="Hourly rate (₱)"><button class="btn" style="width:100%" data-m="add">Add service</button><h3>Your services</h3><div class="list">${ms.length?ms.map(x=>`<div class="card"><div class="ic">${ic(x.cat)}</div><div class="t"><b>${esc(x.name)}</b><small>${esc(x.cat)} · ${money(x.rate)}/hr</small></div><button class="pill" data-m="tog" data-id="${x.id}">${x.on?"Active":"Paused"}</button><button class="arr" data-m="del" data-id="${x.id}" aria-label="Delete service">×</button></div>`).join(""):'<div class="empty">No services yet.<br>Add one so customers can book you.</div>'}</div>`;
+  }else if(t==="bk"){h=`<h3>Booking requests</h3><div class="list">${bkList(bs)}</div>`}
+  else if(t==="inbox"){h=`<h3>Inbox</h3><div class="list">${bs.length?bs.map(b=>`<div class="card"><div class="ic">💬</div><div class="t"><b>${esc(b.n||"Customer")}</b><small>Requested ${esc(b.svc)} · ${esc(b.when||"")}</small></div><span class="pill">${b.status}</span></div>`).join(""):'<div class="empty">No messages yet.<br>Messages from customers will show up here.</div>'}</div>`}
+  else if(t==="mkt"){h=`<h3>AI Marketing</h3>${ms.length?`<select id="mk1">${svOpts()}</select><select id="mk3">${["Friendly and warm","Bold and energetic","Clean and premium"].map(x=>`<option ${x===M.style?"selected":""}>${x}</option>`).join("")}</select><button class="btn" style="width:100%" data-m="gen">Create prompt</button>${M.out?`<textarea id="mk2" rows="8" style="margin-top:10px">${esc(M.out)}</textarea><div class="row"><button class="btn ghost" data-m="copy">Copy prompt</button><button class="btn" data-m="poster">Render poster (Meta)</button></div><button class="btn ghost" style="width:100%;margin-top:8px" data-m="local">Quick preview (no API)</button>`:""}${M.img?`<img src="${M.img}" alt="Ad poster" style="width:100%;border-radius:16px;margin-top:12px"><p style="color:var(--mute);font-size:12px;margin:6px 0">Press and hold the poster to save it.</p><button class="btn" style="width:100%" data-m="video">Poster to video (Hugging Face)</button>`:""}${M.vid?`<video src="${M.vid}" controls playsinline style="width:100%;border-radius:16px;margin-top:12px"></video>`:""}`:'<div class="empty">Add a service first to create a prompt.</div>'}`}
+  else if(t==="rev"){h=`<h3>Reviews</h3><div class="stats"><div class="stat"><b>${S.rev&&S.rev.length?(S.rev.reduce((a,r)=>a+r.rating,0)/S.rev.length).toFixed(1):"0.0"} ★</b><small>Average rating</small></div><div class="stat"><b>${done.length}</b><small>Completed jobs</small></div></div><div class="empty">No reviews yet.<br>Customers can review you after a completed job.</div>`}
+  else if(t==="sub"){const cur=m.plan||"Free",ps=S.ps||{},exp=m.exp?new Date(m.exp).toLocaleDateString([],{dateStyle:"medium"}):"";
+    if(M.pay){const p=PL.find(x=>x[0]===M.pay);h=`<h3>Pay for ${p[0]}</h3><div class="card" style="display:block"><b>Send ${money(p[1])} by GCash to</b><div style="font-size:20px;margin:6px 0">${esc(ps.gcash_number||"Not set yet")}</div><small>${esc(ps.gcash_name||"")}</small></div><p style="color:var(--mute);font-size:13px;margin:10px 0">Then enter the 13-digit reference number from your GCash receipt and upload the screenshot. We check every payment by hand.</p><input id="pr" inputmode="numeric" placeholder="GCash reference no. (13 digits)"><input id="pn" placeholder="Name on your GCash (optional)"><input id="pf" type="file" accept="image/*"><div class="row"><button class="btn ghost" data-m="paycancel">Cancel</button><button class="btn" data-m="paysend">Submit payment</button></div>`}
+    else h=`<h3>Subscription</h3><p style="color:var(--mute);margin-bottom:10px">Current plan: <b style="color:var(--ink)">${cur}</b>${exp&&cur!=="Free"?" · until "+exp:""}</p><div class="list">${PL.map(p=>`<div class="card plan ${p[0]===cur?"cur":""}"><div class="t"><b>${p[0]} · ${p[1]?money(p[1])+"/month":"Free"}</b><small>${p[2]}</small></div>${p[0]===cur?'<span class="pill">Current</span>':p[1]?`<button class="btn" ${bst} data-m="payopen" data-p="${p[0]}">Pay</button>`:""}</div>`).join("")}</div><h3>Payments</h3><div class="list">${(S.pay||[]).length?S.pay.map(x=>`<div class="card"><div class="t"><b>${esc(x.plan)} · ${money(x.amount)}</b><small>Ref ${esc(x.reference_no)}${x.admin_note?"<br>"+esc(x.admin_note):""}</small></div><span class="pill">${x.status}</span></div>`).join(""):'<div class="empty">No payments yet.</div>'}</div>`}
+  else if(t==="set"){h=`<h3>Settings</h3><input id="si1" value="${esc(m.biz)}" placeholder="Business name"><input id="si2" type="tel" value="${esc(m.phone)}" placeholder="Mobile number"><button class="btn" style="width:100%" data-m="save">Save changes</button><button class="btn ghost" style="width:100%;margin-top:8px" data-m="logout">Log out</button>`}
+  else if(t==="adm"){h=`<h3>Contact Admin</h3><textarea id="ad1" rows="5" placeholder="How can we help?"></textarea><button class="btn" style="width:100%" data-m="send">Send message</button>`}
+  else{h=`<div class="prof" style="padding-top:26px"><div class="wav" style="margin:0 auto 12px">${esc(ini)}</div><b style="font-size:20px">${esc(m.biz)}</b><div style="color:var(--mute)">Merchant id : ${id} · ${esc(m.phone)}</div></div><div class="row"><button class="btn" data-m="back">Customer app</button><button class="btn ghost" data-mt="set">Settings</button></div>`}
+  el.innerHTML=h;
+  const c=$("#mCar");if(c)c.onscroll=()=>{const i=Math.round(c.scrollLeft/c.clientWidth);$$("#mDots i").forEach((d,k)=>d.classList.toggle("on",k===i))};
+}
+async function mCall(path,body,msg){toast(msg);try{const {data:{session}}=await sb.auth.getSession();const r=await fetch((CFG.API_BASE||"")+path,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}catch(e){toast("Request failed: "+e.message);return null}}
+async function mPoster(){const j=await mCall("/api/poster",{prompt:M.out,service_id:M.sel},"Rendering poster…");if(j&&j.image){M.img=j.image;M.vid="";mRender()}}
+async function mVideo(){const j=await mCall("/api/video",{image:M.img,service_id:M.sel,prompt:"Slow cinematic zoom in with subtle motion. Keep all text sharp and unchanged."},"Making video, this can take a minute…");if(j&&j.video){M.vid=j.video;mRender()}}
+function mLocal(){const x=(S.ms||[]).find(x=>x.id==M.sel);if(!x)return;const c=document.createElement("canvas");c.width=800;c.height=1000;const g=c.getContext("2d"),gr=g.createLinearGradient(0,0,800,1000);gr.addColorStop(0,"#f26d1d");gr.addColorStop(.55,"#1b2086");gr.addColorStop(1,"#0a0f3d");g.fillStyle=gr;g.fillRect(0,0,800,1000);g.textAlign="center";g.fillStyle="#fff";g.font="200px sans-serif";g.fillText(ic(x.cat),400,360);
+  const fit=(t,w,sz,wt)=>{while(sz>24){g.font=wt+" "+sz+"px Poppins,sans-serif";if(g.measureText(t).width<=w)break;sz-=4}g.fillText(t,400,0)};
+  g.font="800 80px Poppins,sans-serif";let sz=80;while(sz>28){g.font="800 "+sz+"px Poppins,sans-serif";if(g.measureText(S.mer.biz).width<=700)break;sz-=4}g.fillText(S.mer.biz,400,540);
+  g.font="600 40px Poppins,sans-serif";g.fillText(x.name,400,620);g.fillStyle="#ffc107";g.font="800 64px Poppins,sans-serif";g.fillText(money(x.rate)+"/hr",400,720);
+  g.fillStyle="#f26d1d";g.beginPath();g.roundRect(150,800,500,92,46);g.fill();g.fillStyle="#fff";g.font="700 34px Poppins,sans-serif";g.fillText("Book on Service Buddy AI",400,860);
+  M.img=c.toDataURL("image/png");M.vid="";mRender()}
+function mMenu(o){$("#mdrawer").classList.toggle("on",o);$("#mscrim").classList.toggle("on",o)}
+$("#mer").addEventListener("click",async e=>{
+  const tb=e.target.closest("[data-mt]");if(tb){M.tab=tb.dataset.mt;mMenu(false);mRender();$("#mer").scrollTo(0,0);return}
+  const t=e.target.closest("[data-m]");if(!t)return;
+  const a=t.dataset.m,id=t.dataset.id;S.ms=S.ms||[];
+  if(a==="menu"){mMenu(!$("#mdrawer").classList.contains("on"));return}
+  if(a==="menu-close"){mMenu(false);return}
+  if(a==="back"){mMenu(false);location.hash="";route();return}
+  if(a==="search"){M.tab="svc";mRender();return}
+  if(a==="pick"){M.pick=t.dataset.c;M.tab="svc";mRender();$("#mer").scrollTo(0,0);toast("Add your "+M.pick.toLowerCase()+" service");return}
+  if(a==="gen"){const x=S.ms.find(x=>x.id==$("#mk1").value);if(!x){toast("Add a service first");return}M.sel=x.id;M.style=$("#mk3").value;M.img="";M.vid="";const c=x.cat.toLowerCase();M.out=`Create a vertical social media ad poster for "${S.mer.biz}", a ${c} business in the Philippines. Featured service: ${x.name} at ${money(x.rate)} per hour. Show a friendly Filipino ${c} professional at work in a real home. Use a warm orange and deep navy colour palette with a ${M.style.toLowerCase()} mood. Big bold headline: "${S.mer.biz}". Subheadline: "${x.name} · ${money(x.rate)}/hr". Call-to-action button: "Book on Service Buddy AI". Clean layout, high contrast, text spelled exactly as written.`;mRender();return}
+  if(a==="copy"){try{navigator.clipboard.writeText($("#mk2").value);toast("Prompt copied")}catch(err){toast("Select the text and copy it")}return}
+
+  if(a==="poster"){M.out=$("#mk2").value;mPoster();return}
+  if(a==="local"){M.out=$("#mk2").value;mLocal();return}
+  if(a==="video"){mVideo();return}
+  if(a==="send"){const b=$("#ad1").value.trim();if(!b){toast("Write a message first");return}const r=await sb.from("admin_messages").insert({merchant_id:S.mer.id,user_id:S.user.id,body:b});if(r.error){toast(r.error.message);return}$("#ad1").value="";toast("Message sent to admin");return}
+  if(a==="logout"){await sb.auth.signOut();location.hash="";route();await loadAll();return}
+  if(a==="join"){if(!S.user){location.hash="";route();open($("#am"));toast("Log in to become a merchant");return}const b=$("#mb1").value.trim(),p=$("#mb2").value.trim();if(!b||!p){toast("Enter your business name and mobile number");return}const r=await sb.from("merchants").insert({user_id:S.user.id,biz:b,phone:p});if(r.error){toast(r.error.message);return}M.tab="home";toast("Merchant profile created")}
+  if(a==="add"){const n=$("#ms1").value.trim(),v=+$("#ms3").value;if(!n||!(v>0)){toast("Enter a service name and an hourly rate");return}const r=await sb.from("services").insert({merchant_id:S.mer.id,name:n,category:$("#ms2").value,rate:v});if(r.error){toast(r.error.message);return}toast("Service added")}
+  if(a==="tog"){const x=S.ms.find(x=>x.id===id);if(x){const r=await sb.from("services").update({active:!x.on}).eq("id",id);if(r.error){toast(r.error.message);return}}}
+  if(a==="del"){const r=await sb.from("services").delete().eq("id",id);if(r.error){toast(r.error.message);return}toast("Service deleted")}
+  if(a==="st"){const r=await sb.from("bookings").update({status:t.dataset.s}).eq("id",id);if(r.error){toast(r.error.message);return}}
+  if(a==="payopen"){M.pay=t.dataset.p;mRender();$("#mer").scrollTo(0,0);return}
+  if(a==="paycancel"){M.pay=null;mRender();return}
+  if(a==="paysend"){const ref=$("#pr").value.replace(/\s/g,""),f=$("#pf").files[0];
+    if(!/^\d{13}$/.test(ref)){toast("Reference number must be 13 digits");return}
+    if(!f||!f.type.startsWith("image/")||f.size>5242880){toast("Upload a screenshot image under 5 MB");return}
+    toast("Uploading…");const path=S.user.id+"/"+Date.now()+"."+(f.type.split("/")[1]||"png");
+    const u=await sb.storage.from("payment-proofs").upload(path,f,{contentType:f.type});if(u.error){toast(u.error.message);return}
+    const r=await sb.from("payments").insert({merchant_id:S.mer.id,plan:M.pay,reference_no:ref,sender_name:$("#pn").value.trim()||null,screenshot_path:path});
+    if(r.error){await sb.storage.from("payment-proofs").remove([path]);toast(r.error.code==="23505"?"This reference number was already submitted":r.error.message);return}
+    M.pay=null;toast("Payment submitted. We will verify it soon.")}
+  if(a==="save"){const b=$("#si1").value.trim(),p=$("#si2").value.trim();if(!b||!p){toast("Business name and mobile are required");return}const r=await sb.from("merchants").update({biz:b,phone:p}).eq("id",S.mer.id);if(r.error){toast(r.error.message);return}toast("Changes saved")}
+  await loadAll();
+});
+function route(){const on=location.hash==="#merchant";$("#mer").style.display=on?"block":"none";document.body.style.overflow=on?"hidden":"";if(on){closeAll();mMenu(false);mRender()}}
+addEventListener("hashchange",route);
+const CFG=window.APP_CONFIG||{};
+const sb=CFG.SUPABASE_URL&&!CFG.SUPABASE_URL.includes("YOURPROJECT")?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+const myBk=()=>S.user?S.bk.filter(b=>b.cid===S.user.id):[];
+const mapBk=r=>({id:r.id,svc:r.service_name,cat:r.category,when:r.scheduled_at?new Date(r.scheduled_at).toLocaleString([],{dateStyle:"medium",timeStyle:"short"}):"",status:r.status,mid:r.service_id,mer:r.merchant_id,cid:r.customer_id,rate:r.rate,n:r.customer_name,p:r.phone,a:r.address,o:r.notes});
+async function loadAll(){
+  const {data:{session}}=await sb.auth.getSession(),u=session&&session.user;
+  S.user=u?{id:u.id,email:u.email,name:(u.user_metadata&&u.user_metadata.name)||u.email.split("@")[0]}:null;
+  const sv=await sb.from("services").select("*,merchants(biz)").order("created_at",{ascending:false});
+  S.rows=sv.data||[];S.ps=(await sb.from("payment_settings").select("*").maybeSingle()).data;S.bk=[];S.msg=[];S.mer=null;S.ms=[];S.rev=[];S.pay=[];
+  if(u){
+    const [b,m,me]=await Promise.all([sb.from("bookings").select("*").order("created_at",{ascending:false}),sb.from("messages").select("*").order("created_at",{ascending:false}),sb.from("merchants").select("*").eq("user_id",u.id).maybeSingle()]);
+    S.bk=(b.data||[]).map(mapBk);S.msg=(m.data||[]).map(x=>({from:x.from_name,text:x.body}));
+    if(me.data){S.mer={id:me.data.id,biz:me.data.biz,phone:me.data.phone,plan:me.data.plan,exp:me.data.plan_expires_at};
+      S.ms=S.rows.filter(x=>x.merchant_id===S.mer.id).map(x=>({id:x.id,name:x.name,cat:x.category,rate:+x.rate,on:x.active}));
+      S.pay=(await sb.from("payments").select("*").eq("merchant_id",S.mer.id).order("created_at",{ascending:false})).data||[];
+      S.rev=(await sb.from("reviews").select("rating").eq("merchant_id",S.mer.id)).data||[]}
+  }
+  renderAllViews();if($("#mer").style.display==="block")mRender();
+}
+if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")loadAll()});loadAll()}
+else{S.rows=[];setTimeout(()=>toast("Add your Supabase URL and anon key in config.js"),300)}
+renderAllViews();route();
+</script>
+</body>
+</html>

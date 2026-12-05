@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Payment verification</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}body{font:15px/1.45 system-ui,sans-serif;background:#0a0f3d;color:#fff;max-width:520px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:20px;margin:6px 0 12px}input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #2a328a;background:#161c5a;color:#fff;font:inherit;margin-bottom:8px}
+button{font:inherit;border:0;border-radius:12px;padding:11px 14px;font-weight:600;cursor:pointer;background:#f26d1d;color:#fff}button.g{background:#232a7a;color:#c9ccff}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;background:#161c5a;color:#a9b0ff}.tabs button.on{background:#f26d1d;color:#fff}
+.card{background:#161c5a;border:1px solid #2a328a;border-radius:16px;padding:14px;margin-bottom:12px}
+.ref{font:700 22px ui-monospace,monospace;letter-spacing:1px;margin:6px 0}.m{color:#a9b0ff;font-size:13px}.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
+img{width:100%;max-height:340px;object-fit:contain;background:#0006;border-radius:12px;margin-top:8px}
+#t{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:99px;display:none}
+</style></head><body>
+<h1>Payment verification</h1><main id="app"></main><div id="t"></div>
+<script>
+const C=window.APP_CONFIG||{},sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=n=>"₱"+Number(n).toLocaleString();let tab="Pending";
+function toast(m){const e=$("#t");e.textContent=m;e.style.display="block";clearTimeout(toast.i);toast.i=setTimeout(()=>e.style.display="none",2600)}
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)return $("#app").innerHTML=`<div class="card"><input id="e" type="email" placeholder="Admin email"><input id="p" type="password" placeholder="Password"><button id="go" style="width:100%">Log in</button></div>`,
+    $("#go").onclick=async()=>{const r=await sb.auth.signInWithPassword({email:$("#e").value.trim(),password:$("#p").value});r.error?toast(r.error.message):boot()};
+  const a=await sb.from("admins").select("user_id").maybeSingle();
+  if(!a.data)return $("#app").innerHTML=`<div class="card">This account is not an admin.<div class="row"><button class="g" id="lo">Log out</button></div></div>`,$("#lo").onclick=async()=>{await sb.auth.signOut();boot()};
+  render();
+}
+async function render(){
+  const tabs=["Pending","Approved","Rejected","Settings"];
+  $("#app").innerHTML=`<div class="tabs">${tabs.map(t=>`<button class="${t===tab?"on":""}" data-t="${t}">${t}</button>`).join("")}</div><div id="body">Loading…</div>`;
+  $("#app").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+  if(tab==="Settings"){const s=(await sb.from("payment_settings").select("*").maybeSingle()).data||{};
+    $("#body").innerHTML=`<div class="card"><p class="m" style="margin-bottom:8px">Merchants see these GCash details when they pay.</p><input id="gn" value="${esc(s.gcash_name)}" placeholder="GCash account name"><input id="gp" value="${esc(s.gcash_number)}" placeholder="GCash number"><button id="sv" style="width:100%">Save</button></div>`;
+    $("#sv").onclick=async()=>{const r=await sb.from("payment_settings").update({gcash_name:$("#gn").value.trim(),gcash_number:$("#gp").value.trim()}).eq("id",1);toast(r.error?r.error.message:"Saved")};return}
+  const r=await sb.from("payments").select("*,merchants(id,biz,phone)").eq("status",tab).order("created_at",{ascending:false});
+  if(r.error)return $("#body").textContent=r.error.message;
+  if(!r.data.length)return $("#body").innerHTML=`<div class="card m">No ${tab.toLowerCase()} payments.</div>`;
+  const urls=await Promise.all(r.data.map(p=>sb.storage.from("payment-proofs").createSignedUrl(p.screenshot_path,900)));
+  $("#body").innerHTML=r.data.map((p,i)=>`<div class="card"><b>${esc(p.merchants.biz)}</b> <span class="m">#${p.merchants.id} · ${esc(p.merchants.phone)}</span>
+    <div class="ref">${esc(p.reference_no)}</div><div>${esc(p.plan)} · ${money(p.amount)}</div>
+    <div class="m">${p.sender_name?"GCash name: "+esc(p.sender_name)+" · ":""}${new Date(p.created_at).toLocaleString()}</div>
+    ${urls[i].data?`<a href="${urls[i].data.signedUrl}" target="_blank" rel="noopener"><img src="${urls[i].data.signedUrl}" alt="Payment screenshot"></a>`:""}
+    ${p.admin_note?`<p class="m" style="margin-top:8px">Note: ${esc(p.admin_note)}</p>`:""}
+    ${p.status==="Pending"?`<p class="m" style="margin-top:8px">Check GCash > Transactions for this reference number and amount first.</p><input id="n${p.id}" placeholder="Reason (required to reject)"><div class="row"><button data-a="Approved" data-id="${p.id}">Approve</button><button class="g" data-a="Rejected" data-id="${p.id}">Reject</button></div>`:""}</div>`).join("");
+  $("#body").querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.id,note=($("#n"+id).value||"").trim();
+    if(b.dataset.a==="Rejected"&&!note)return toast("Add a reason to reject");
+    const u=await sb.from("payments").update({status:b.dataset.a,admin_note:note||null}).eq("id",id);
+    toast(u.error?u.error.message:b.dataset.a);render();
+  });
+}
+boot();
+</script></body></html>
