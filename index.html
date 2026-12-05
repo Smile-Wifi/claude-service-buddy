@@ -328,7 +328,7 @@ $("#mer").addEventListener("click",async e=>{
 function route(){const on=location.hash==="#merchant";$("#mer").style.display=on?"block":"none";document.body.style.overflow=on?"hidden":"";if(on){closeAll();mMenu(false);mRender()}}
 addEventListener("hashchange",route);
 const CFG=window.APP_CONFIG||{};
-const sb=CFG.SUPABASE_URL&&!CFG.SUPABASE_URL.includes("YOURPROJECT")&&CFG.SUPABASE_ANON_KEY&&!CFG.SUPABASE_ANON_KEY.includes("PASTE_YOUR")&&!CFG.SUPABASE_ANON_KEY.includes("YOUR_ANON")?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+const sb=CFG.SUPABASE_URL&&!CFG.SUPABASE_URL.includes("YOURPROJECT")&&(CFG.SUPABASE_ANON_KEY||CFG.SUPABASE_PUBLISHABLE_KEY)&&!(CFG.SUPABASE_ANON_KEY||CFG.SUPABASE_PUBLISHABLE_KEY).includes("PASTE_YOUR")&&!(CFG.SUPABASE_ANON_KEY||CFG.SUPABASE_PUBLISHABLE_KEY).includes("YOUR_ANON")?supabase.createClient(CFG.SUPABASE_URL,(CFG.SUPABASE_ANON_KEY||CFG.SUPABASE_PUBLISHABLE_KEY)):null;
 const myBk=()=>S.user?S.bk.filter(b=>b.cid===S.user.id):[];
 const mapBk=r=>({id:r.id,svc:r.service_name,cat:r.category,when:r.scheduled_at?new Date(r.scheduled_at).toLocaleString([],{dateStyle:"medium",timeStyle:"short"}):"",status:r.status,mid:r.service_id,mer:r.merchant_id,cid:r.customer_id,rate:r.rate,n:r.customer_name,p:r.phone,a:r.address,o:r.notes});
 async function loadAll(){

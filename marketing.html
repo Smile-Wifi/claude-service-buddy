@@ -42,7 +42,7 @@ nav a{flex:1;text-align:center;font-size:11px;color:#a9b0ff}nav a.on{color:#ffc1
 <nav><a href="index.html">🏠<br>Home</a><a href="index.html#merchant">📅<br>Bookings</a><a href="index.html#merchant">🔧<br>Services</a><a href="index.html#merchant">💬<br>Inbox</a><a href="index.html#merchant">👤<br>Profile</a></nav>
 <script>
 const CFG=window.APP_CONFIG||{};
-const _url=(CFG.SUPABASE_URL||"").trim(), _key=(CFG.SUPABASE_ANON_KEY||"").trim();
+const _url=(CFG.SUPABASE_URL||"").trim(), _key=(CFG.SUPABASE_ANON_KEY||CFG.SUPABASE_PUBLISHABLE_KEY||CFG.SUPABASE_KEY||"").trim();
 const _bad = !_url || _url.includes("YOURPROJECT") || _url.includes("PASTE") || !_url.startsWith("https://") || !_key || _key.includes("PASTE_YOUR") || _key.includes("YOUR_ANON") || _key.includes("YOURPROJECT") || _key.length<20;
 const sb=_bad?null:supabase.createClient(_url,_key);
 console.log("[marketing] config:", _url||"(empty)", _key?(_key.slice(0,14)+"... len="+_key.length):"(empty)", "sb:", !!sb);
